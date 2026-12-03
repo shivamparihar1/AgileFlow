@@ -197,3 +197,110 @@ function handleRegisterSubmit(event) {
     showToast("Account details validated successfully.", "success");
   }, 350);
 }
+
+// ==========================================================================
+// Login Page Validation & API Integration (Separate from Registration)
+// ==========================================================================
+const loginForm = document.getElementById("login-form");
+const loginEmailInput = document.getElementById("login-email");
+const loginPasswordInput = document.getElementById("login-password");
+const rememberMeCheckbox = document.getElementById("remember-me");
+const forgotPasswordLink = document.getElementById("forgot-password-link");
+
+if (loginEmailInput) {
+  loginEmailInput.addEventListener("input", () =>
+    setFieldError(loginEmailInput, "login-email-error", "")
+  );
+}
+
+if (loginPasswordInput) {
+  loginPasswordInput.addEventListener("input", () =>
+    setFieldError(loginPasswordInput, "login-password-error", "")
+  );
+}
+
+// Placeholder behavior for Forgot Password link (recovery flow not built yet)
+if (forgotPasswordLink) {
+  forgotPasswordLink.addEventListener("click", (event) => {
+    event.preventDefault();
+    showToast("Password recovery will be available once backend auth is ready.", "success");
+  });
+}
+
+if (loginForm) {
+  loginForm.addEventListener("submit", handleLoginSubmit);
+}
+
+/**
+ * Validates login inputs separately from registration and delegates to apiRequest.
+ */
+async function handleLoginSubmit(event) {
+  event.preventDefault();
+
+  const submitBtn = document.getElementById("login-btn");
+  const statusBanner = document.getElementById("login-status");
+  const statusText = document.getElementById("login-status-text");
+
+  const email = loginEmailInput ? loginEmailInput.value.trim() : "";
+  const password = loginPasswordInput ? loginPasswordInput.value : "";
+  const rememberMe = rememberMeCheckbox ? rememberMeCheckbox.checked : false;
+
+  if (statusBanner) {
+    statusBanner.hidden = true;
+  }
+  setFieldError(loginEmailInput, "login-email-error", "");
+  setFieldError(loginPasswordInput, "login-password-error", "");
+
+  let isValid = true;
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!email) {
+    setFieldError(loginEmailInput, "login-email-error", "Please enter your email address.");
+    isValid = false;
+  } else if (!emailPattern.test(email)) {
+    setFieldError(loginEmailInput, "login-email-error", "Please enter a valid email address.");
+    isValid = false;
+  }
+
+  if (!password) {
+    setFieldError(loginPasswordInput, "login-password-error", "Please enter your password.");
+    isValid = false;
+  }
+
+  if (!isValid) {
+    showToast("Please fix the highlighted fields.", "error");
+    return;
+  }
+
+  submitBtn.classList.add("loading");
+  submitBtn.disabled = true;
+
+  try {
+    const result = await apiRequest("/auth/login", "POST", {
+      email,
+      password,
+      rememberMe,
+    });
+
+    // When backend auth is not connected yet, do not fake a logged-in session
+    if (result && result.mock && result.authenticated === false) {
+      if (statusBanner && statusText) {
+        statusText.textContent = result.message;
+        statusBanner.hidden = false;
+      }
+      showToast("Form validated. Backend authentication is not ready yet.", "success");
+      return;
+    }
+
+    // Real backend path (used when USE_MOCK is switched to false)
+    if (result && result.token) {
+      localStorage.setItem("token", result.token);
+    }
+    showToast("Signed in successfully.", "success");
+  } catch (error) {
+    showToast(error.message || "Unable to sign in right now.", "error");
+  } finally {
+    submitBtn.classList.remove("loading");
+    submitBtn.disabled = false;
+  }
+}

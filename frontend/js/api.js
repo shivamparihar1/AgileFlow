@@ -37,6 +37,15 @@ async function getMockResponse(path, method, body) {
     return { message: "Registered successfully" };
   }
 
+  // Mock login endpoint (does not fake a real authenticated session)
+  if (path === "/auth/login" && method === "POST") {
+    return {
+      mock: true,
+      authenticated: false,
+      message: "Backend authentication is not connected yet. Sign-in details validated.",
+    };
+  }
+
   // Keep /health (and any other mock endpoint) working
   return {
     mock: true,

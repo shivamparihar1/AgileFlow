@@ -63,6 +63,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  animation: authFadeUp 0.45s ease both;
 }
 
 .auth-headline {
@@ -128,6 +129,26 @@
   align-items: flex-end;
   gap: 14px;
   padding-bottom: 4px;
+  animation: authFadeUp 0.55s ease 0.1s both;
+}
+
+/* Subtle 3D perspective depth for workspace illustration */
+.workspace-scene-3d {
+  perspective: 1100px;
+}
+
+.workspace-scene-3d .laptop-mockup {
+  transform: rotateY(-4deg) rotateX(2deg);
+  transition: transform 0.3s ease;
+}
+
+.workspace-scene-3d:hover .laptop-mockup {
+  transform: rotateY(-1deg) rotateX(0.5deg);
+}
+
+.workspace-scene-3d .laptop-base {
+  width: 100%;
+  margin-left: 0;
 }
 
 .sprint-note {
@@ -205,6 +226,50 @@
   width: 100%;
   max-width: 400px;
   padding: 30px 28px;
+  animation: authFadeUp 0.45s ease 0.06s both;
+}
+
+/* Login options row: Remember Me + Forgot Password */
+.form-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 2px 0 16px;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--forest-green);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.forgot-link {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--forest-green);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.forgot-link:hover {
+  color: var(--deep-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .auth-card-header {
@@ -306,5 +371,184 @@
 
   .auth-card {
     padding: 24px 20px;
+  }
+}
+
+@keyframes authFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-copy-col,
+  .workspace-scene,
+  .auth-card {
+    animation: none !important;
+  }
+
+  .workspace-scene-3d .laptop-mockup {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Login-Specific Visual Variant (Calm Warm-White & Soft-Sage 2x2 Layout)
+   Scoped via .auth-layout-login so register.html stays completely unchanged.
+   ========================================================================== */
+.auth-layout-login {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  min-height: 100vh;
+}
+
+.auth-brand-login {
+  background-color: var(--warm-white);
+  background-image: radial-gradient(
+    circle at 82% 50%,
+    rgba(232, 239, 233, 0.95) 0%,
+    rgba(250, 249, 246, 0.9) 62%
+  );
+  color: var(--charcoal);
+  padding: 44px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.login-brand-inner {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  animation: authFadeUp 0.45s ease both;
+}
+
+.auth-brand-login .brand-mark {
+  color: var(--deep-green);
+  margin-bottom: 22px;
+}
+
+.auth-brand-login .auth-pill {
+  background-color: var(--soft-sage);
+  border-color: var(--border);
+  color: var(--charcoal);
+}
+
+.auth-brand-login .auth-headline {
+  color: var(--charcoal);
+  font-size: 2.3rem;
+  margin-bottom: 14px;
+}
+
+.auth-brand-login .auth-description {
+  color: var(--muted-grey);
+  margin-bottom: 28px;
+  max-width: 480px;
+}
+
+/* Clean 2x2 Feature Cards Grid for Login */
+.login-feature-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.login-feature-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.login-feature-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--border-strong);
+}
+
+.login-feature-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background-color: var(--soft-sage);
+  border: 1px solid #D8E3DA;
+  color: var(--forest-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.login-feature-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+
+.login-feature-sub {
+  font-size: 0.78rem;
+  color: var(--muted-grey);
+  line-height: 1.4;
+}
+
+/* Responsive adjustments for Login layout */
+@media (max-width: 1024px) {
+  .auth-layout-login {
+    grid-template-columns: 1fr 420px;
+  }
+
+  .auth-brand-login {
+    padding: 32px 28px;
+  }
+
+  .login-feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .auth-layout-login {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-brand-login {
+    padding: 28px 20px 22px;
+  }
+
+  .auth-brand-login .auth-headline {
+    font-size: 1.75rem;
+  }
+
+  .auth-brand-login .auth-description {
+    margin-bottom: 0;
+  }
+
+  .login-feature-grid {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-brand-inner {
+    animation: none !important;
+  }
+
+  .login-feature-chip {
+    transition: none !important;
   }
 }
