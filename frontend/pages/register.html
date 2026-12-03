@@ -8,8 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Shared stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
+  <!-- Link shared global styles first, then auth page styles -->
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/auth.css">
 </head>
 <body>
   <div class="auth-layout">
@@ -18,14 +19,14 @@
       <div class="auth-hero-grid">
         <!-- Copy & Feature Highlights -->
         <div class="auth-copy-col">
-          <div class="brand-mark">
+          <a href="../index.html" class="brand-mark">
             <!-- Forest-green "A" arrow-board mark matching AgileFlow branding -->
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
               <path d="M14 3L3 24H9.2L14 14.5L18.8 24H25L14 3Z" fill="#176B45"/>
               <path d="M10.5 19.5H17.5L15.8 16H12.2L10.5 19.5Z" fill="#104B35"/>
             </svg>
             <span>AgileFlow</span>
-          </div>
+          </a>
 
           <span class="auth-pill">AI-Powered &bull; Agile &bull; Team Collaboration</span>
 
@@ -349,6 +350,6 @@
   </div>
 
   <!-- Client-side validation & password toggle logic -->
-  <script src="js/auth.js"></script>
+  <script src="../js/auth.js"></script>
 </body>
 </html>

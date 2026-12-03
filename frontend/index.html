@@ -3,37 +3,440 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AgileFlow</title>
-  <!-- Load shared styles -->
-  <link rel="stylesheet" href="css/style.css">
+  <title>AgileFlow - AI-Powered Smart Project Task Management</title>
+  <!-- Load Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Link shared global styles first, then landing page styles -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-  <!-- Simple navigation bar -->
-  <nav class="navbar">
-    <a href="#" class="navbar-brand">AgileFlow</a>
-  </nav>
+  <!-- Sticky Navigation Bar -->
+  <header class="landing-navbar" id="landing-navbar">
+    <div class="nav-inner">
+      <a href="#" class="navbar-brand">
+        <!-- AgileFlow logo mark -->
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 3L3 24H9.2L14 14.5L18.8 24H25L14 3Z" fill="#176B45"/>
+          <path d="M10.5 19.5H17.5L15.8 16H12.2L10.5 19.5Z" fill="#104B35"/>
+        </svg>
+        <span>AgileFlow</span>
+      </a>
 
-  <!-- Centered main content area -->
-  <main class="container">
-    <div class="card">
-      <p style="margin-bottom: 1rem;">AgileFlow setup works</p>
-      <button type="button" class="btn" id="test-btn">Test API</button>
+      <!-- Hamburger button for screens under 800px -->
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <!-- Collapsible menu links and auth actions -->
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#roles">Roles</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="pages/login.html" class="nav-login-link">Login</a>
+          <a href="pages/register.html" class="btn nav-register-btn">Register</a>
+        </div>
+      </div>
     </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="hero-pill">AI-Powered &bull; Agile &bull; Team Collaboration</span>
+
+          <h1 class="hero-headline">
+            Plan. Track. Deliver.<br>
+            <span class="text-green">Together.</span>
+          </h1>
+
+          <p class="hero-description">
+            Manage projects, tasks, and sprints in one clear workspace built for Agile teams. Stay aligned on priorities and track progress from kickoff to release.
+          </p>
+
+          <div class="hero-actions">
+            <a href="pages/register.html" class="btn">Get Started</a>
+            <a href="pages/login.html" class="btn-outline">Login</a>
+          </div>
+        </div>
+
+        <!-- Dashboard / Laptop Mockup in Pure HTML & CSS -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="laptop-mockup">
+            <div class="laptop-bezel">
+              <div class="laptop-screen">
+                <div class="app-sidebar">
+                  <div class="app-sidebar-brand">
+                    <svg width="12" height="12" viewBox="0 0 28 28" fill="none">
+                      <path d="M14 3L3 24H9.2L14 14.5L18.8 24H25L14 3Z" fill="#FFFFFF"/>
+                    </svg>
+                    <span>AgileFlow</span>
+                  </div>
+                  <div class="app-nav-item active">Dashboard</div>
+                  <div class="app-nav-item">Projects</div>
+                  <div class="app-nav-item">Tasks</div>
+                  <div class="app-nav-item">Sprints</div>
+                  <div class="app-nav-item">Team</div>
+                  <div class="app-nav-item">Reports</div>
+                </div>
+
+                <div class="app-main">
+                  <div>
+                    <div class="app-greeting">Welcome, Team!</div>
+                    <div class="app-subgreeting">Here's your project overview</div>
+                  </div>
+
+                  <div class="app-kpis">
+                    <div class="app-kpi-card">
+                      <div class="app-kpi-num">6</div>
+                      <div class="app-kpi-label">Active Projects</div>
+                    </div>
+                    <div class="app-kpi-card">
+                      <div class="app-kpi-num">24</div>
+                      <div class="app-kpi-label">Open Tasks</div>
+                    </div>
+                    <div class="app-kpi-card">
+                      <div class="app-kpi-num">3</div>
+                      <div class="app-kpi-label">Sprints</div>
+                    </div>
+                  </div>
+
+                  <div class="app-lower-grid">
+                    <div class="app-widget">
+                      <div class="app-widget-title">Project Progress</div>
+                      <div class="donut-wrap">
+                        <svg width="56" height="56" viewBox="0 0 36 36">
+                          <circle cx="18" cy="18" r="14" fill="none" stroke="#E8EFE9" stroke-width="4"/>
+                          <circle cx="18" cy="18" r="14" fill="none" stroke="#176B45" stroke-width="4" stroke-dasharray="63.3 88" stroke-linecap="round" transform="rotate(-90 18 18)"/>
+                        </svg>
+                        <span class="donut-label">72%</span>
+                      </div>
+                    </div>
+
+                    <div class="app-widget">
+                      <div class="app-widget-title">Task Overview</div>
+                      <ul class="overview-list">
+                        <li>
+                          <span class="ov-left"><span class="ov-dot todo"></span>To Do</span>
+                          <strong>8</strong>
+                        </li>
+                        <li>
+                          <span class="ov-left"><span class="ov-dot prog"></span>In Progress</span>
+                          <strong>10</strong>
+                        </li>
+                        <li>
+                          <span class="ov-left"><span class="ov-dot done"></span>Done</span>
+                          <strong>18</strong>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="landing-section landing-section-alt" id="features">
+      <div class="section-inner">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Features</span>
+          <h2 class="section-title">Everything your team needs</h2>
+          <p class="section-subtitle">
+            Structured Agile workflows without unnecessary complexity.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal reveal-stagger">
+            <div class="feature-card-top">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                  <polyline points="2 17 12 22 22 17"/>
+                  <polyline points="2 12 12 17 22 12"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Projects &amp; Tasks</h3>
+            <p>Create structured projects, break work into tasks, and track ownership clearly.</p>
+          </article>
+
+          <article class="feature-card reveal reveal-stagger">
+            <div class="feature-card-top">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <line x1="9" y1="3" x2="9" y2="21"/>
+                  <line x1="15" y1="3" x2="15" y2="15"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Kanban Board</h3>
+            <p>Move tasks across To Do, In Progress, and Done with instant visual clarity.</p>
+          </article>
+
+          <article class="feature-card reveal reveal-stagger">
+            <div class="feature-card-top">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </span>
+              <span class="coming-soon-badge">Coming soon</span>
+            </div>
+            <h3>Sprint Planning</h3>
+            <p>Plan sprint cycles, set timelines, and balance team capacity ahead of kickoff.</p>
+          </article>
+
+          <article class="feature-card reveal reveal-stagger">
+            <div class="feature-card-top">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"/>
+                  <line x1="12" y1="20" x2="12" y2="4"/>
+                  <line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+              </span>
+              <span class="coming-soon-badge">Coming soon</span>
+            </div>
+            <h3>Dashboard &amp; Reports</h3>
+            <p>Monitor completion rates, sprint velocity, and pending tasks in real time.</p>
+          </article>
+
+          <article class="feature-card reveal reveal-stagger">
+            <div class="feature-card-top">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Role-based Access</h3>
+            <p>Keep permissions clear with dedicated workflows for Managers and Members.</p>
+          </article>
+
+          <article class="feature-card reveal reveal-stagger">
+            <div class="feature-card-top">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"/>
+                  <path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9L19 15z"/>
+                </svg>
+              </span>
+              <span class="coming-soon-badge">Coming soon</span>
+            </div>
+            <h3>AI Assistant</h3>
+            <p>Get smart task suggestions, priority hints, and concise sprint summaries.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="landing-section" id="how-it-works">
+      <div class="section-inner">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Workflow</span>
+          <h2 class="section-title">How it works</h2>
+          <p class="section-subtitle">
+            Go from project setup to sprint review in five straightforward steps.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal reveal-stagger">
+            <span class="step-number">1</span>
+            <h3>Create project</h3>
+            <p>Set up your workspace with project goals and a target schedule.</p>
+          </div>
+
+          <div class="step-card reveal reveal-stagger">
+            <span class="step-number">2</span>
+            <h3>Add team</h3>
+            <p>Invite team members and define clear project roles.</p>
+          </div>
+
+          <div class="step-card reveal reveal-stagger">
+            <span class="step-number">3</span>
+            <h3>Assign tasks</h3>
+            <p>Break work into actionable tasks with owners and priorities.</p>
+          </div>
+
+          <div class="step-card reveal reveal-stagger">
+            <span class="step-number">4</span>
+            <h3>Update progress</h3>
+            <p>Move tasks through stages as work advances day by day.</p>
+          </div>
+
+          <div class="step-card reveal reveal-stagger">
+            <span class="step-number">5</span>
+            <h3>Review work</h3>
+            <p>Verify completed deliverables and track sprint outcomes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roles Section -->
+    <section class="landing-section landing-section-alt" id="roles">
+      <div class="section-inner">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Built for Teams</span>
+          <h2 class="section-title">Clear responsibilities for every role</h2>
+          <p class="section-subtitle">
+            Tailored views so managers can plan ahead and members can focus on execution.
+          </p>
+        </div>
+
+        <div class="roles-grid">
+          <!-- Project Manager Card -->
+          <div class="role-panel reveal reveal-stagger">
+            <div class="role-panel-head">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"/>
+                  <rect x="14" y="3" width="7" height="7"/>
+                  <rect x="3" y="14" width="7" height="7"/>
+                  <rect x="14" y="14" width="7" height="7"/>
+                </svg>
+              </span>
+              <h3>Project Manager</h3>
+            </div>
+            <ul class="role-bullets">
+              <li>
+                <span class="role-check" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Create and organize projects across teams</span>
+              </li>
+              <li>
+                <span class="role-check" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Add team members and manage workspace access</span>
+              </li>
+              <li>
+                <span class="role-check" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Assign tasks, set priorities, and plan sprints</span>
+              </li>
+              <li>
+                <span class="role-check" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Monitor team progress and review completed work</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Team Member Card -->
+          <div class="role-panel reveal reveal-stagger">
+            <div class="role-panel-head">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </span>
+              <h3>Team Member</h3>
+            </div>
+            <ul class="role-bullets">
+              <li>
+                <span class="role-check" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>View assigned projects and daily sprint tasks</span>
+              </li>
+              <li>
+                <span class="role-check" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Update task statuses from To Do to Done</span>
+              </li>
+              <li>
+                <span class="role-check" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Focus on high-priority items first</span>
+              </li>
+              <li>
+                <span class="role-check" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Collaborate smoothly and keep updates transparent</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Band -->
+    <section class="cta-band reveal">
+      <div class="cta-inner">
+        <h2 class="cta-heading">Ready to organise your next project?</h2>
+        <a href="pages/register.html" class="btn-white">Create your account</a>
+      </div>
+    </section>
   </main>
 
-  <!-- Load shared API helper -->
-  <script src="js/api.js"></script>
-  <script>
-    // Quick check to confirm apiRequest is loaded and working
-    document.getElementById("test-btn").addEventListener("click", async () => {
-      try {
-        const result = await apiRequest("/health");
-        console.log("API test result:", result);
-        alert(result.message);
-      } catch (err) {
-        alert(err.message);
-      }
-    });
-  </script>
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M14 3L3 24H9.2L14 14.5L18.8 24H25L14 3Z" fill="#176B45"/>
+            <path d="M10.5 19.5H17.5L15.8 16H12.2L10.5 19.5Z" fill="#104B35"/>
+          </svg>
+          <span>AgileFlow</span>
+        </div>
+        <p class="footer-meta">AgileFlow, B.Tech CSE Final Year Project, Group 424</p>
+      </div>
+
+      <div class="footer-details">
+        <span>GLA University, Mathura</span>
+        <span>Supervisor: Mr. Ankur Mishra</span>
+        <span class="footer-copy">&copy; 2026 AgileFlow. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Landing page interactions -->
+  <script src="js/landing.js"></script>
 </body>
 </html>
