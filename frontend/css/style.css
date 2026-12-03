@@ -1,0 +1,913 @@
+/* Load Inter font family from Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* ==========================================================================
+   1. CSS Variables (AgileFlow Color Palette & Tokens)
+   ========================================================================== */
+:root {
+  /* Core palette */
+  --forest-green: #176B45;
+  --deep-green: #104B35;
+  --warm-white: #FAF9F6;
+  --charcoal: #171C1A;
+  --soft-sage: #E8EFE9;
+  --muted-grey: #737B76;
+
+  /* Supporting surfaces & borders */
+  --surface: #FFFFFF;
+  --panel-right-bg: #F2F4F2;
+  --border: #DCE2DD;
+  --border-strong: #CBD3CD;
+  --danger: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --warning: #D97706;
+  --warning-bg: #FEF3C7;
+
+  /* Radii & restrained elevation */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(23, 28, 26, 0.05);
+  --shadow-card: 0 4px 20px rgba(23, 28, 26, 0.06),
+    0 1px 3px rgba(23, 28, 26, 0.04);
+}
+
+/* ==========================================================================
+   2. Base Reset & Typography
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--charcoal);
+  background-color: var(--warm-white);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--charcoal);
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+.text-green {
+  color: var(--forest-green);
+}
+
+/* ==========================================================================
+   3. Shared Components (Navbar, Container, Card, Badges, Toasts)
+   ========================================================================== */
+.navbar {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.navbar-brand {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--deep-green);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+}
+
+.navbar-links a {
+  color: var(--muted-grey);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.18s ease;
+}
+
+.navbar-links a:hover {
+  color: var(--forest-green);
+}
+
+.container {
+  max-width: 1080px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 32px;
+}
+
+.badge-high,
+.badge-medium,
+.badge-low {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.badge-high {
+  background-color: #FEE2E2;
+  color: #991B1B;
+}
+
+.badge-medium {
+  background-color: var(--warning-bg);
+  color: #92400E;
+}
+
+.badge-low {
+  background-color: var(--soft-sage);
+  color: var(--deep-green);
+}
+
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+  max-width: 380px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  color: var(--charcoal);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--forest-green);
+  box-shadow: var(--shadow-card);
+  animation: toastIn 0.22s ease forwards;
+}
+
+.toast-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.toast-success {
+  border-left-color: var(--forest-green);
+}
+
+.toast-success .toast-icon {
+  color: var(--forest-green);
+}
+
+.toast-error {
+  border-left-color: var(--danger);
+}
+
+.toast-error .toast-icon {
+  color: var(--danger);
+}
+
+/* ==========================================================================
+   4. Form Controls with Leading Icons & Validation States
+   ========================================================================== */
+.form-group {
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+/* Wrapper for leading input icon + input + optional trailing toggle */
+.input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-leading-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-grey);
+  display: inline-flex;
+  pointer-events: none;
+  z-index: 1;
+  transition: color 0.18s ease;
+}
+
+input:where(:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])),
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23737B76' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+/* Add left padding when an input or select has a leading icon */
+.input-icon-wrap input,
+.input-icon-wrap select {
+  padding-left: 38px;
+}
+
+.password-wrapper input {
+  padding-right: 40px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9CA3AF;
+}
+
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--forest-green);
+  box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.12);
+}
+
+.input-icon-wrap:focus-within .input-leading-icon {
+  color: var(--forest-green);
+}
+
+.input-error {
+  border-color: var(--danger) !important;
+  background-color: var(--danger-bg) !important;
+}
+
+.input-error:focus {
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12) !important;
+}
+
+.error-text {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.toggle-password {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--muted-grey);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: color 0.15s ease;
+}
+
+.toggle-password:hover {
+  color: var(--forest-green);
+}
+
+/* ==========================================================================
+   5. Buttons
+   ========================================================================== */
+.btn,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  font-family: inherit;
+  font-size: 0.925rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    transform 0.12s ease, box-shadow 0.18s ease;
+}
+
+.btn {
+  color: #FFFFFF;
+  background-color: var(--forest-green);
+  border: 1px solid var(--forest-green);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:hover {
+  background-color: var(--deep-green);
+  border-color: var(--deep-green);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-outline {
+  color: var(--charcoal);
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-outline:hover {
+  background-color: var(--soft-sage);
+  border-color: var(--forest-green);
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.btn.loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+.btn.loading svg {
+  opacity: 0;
+}
+
+.btn.loading::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ==========================================================================
+   6. Split-Screen Registration Layout (Warm Bright Hero + White Form Card)
+   ========================================================================== */
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1fr minmax(410px, 470px);
+  min-height: 100vh;
+}
+
+/* Left Hero Canvas: Warm White blending into soft sage daylight */
+.auth-brand {
+  position: relative;
+  background-color: var(--warm-white);
+  background-image: radial-gradient(
+    circle at 82% 55%,
+    rgba(232, 239, 233, 0.95) 0%,
+    rgba(250, 249, 246, 0.9) 60%
+  );
+  padding: 36px 40px 36px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--deep-green);
+  margin-bottom: 22px;
+}
+
+.auth-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--soft-sage);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin-bottom: 18px;
+}
+
+.auth-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(290px, 370px) minmax(300px, 1fr);
+  align-items: end;
+  gap: 28px;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.auth-copy-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.auth-headline {
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: var(--charcoal);
+  line-height: 1.12;
+  margin-bottom: 14px;
+}
+
+.auth-description {
+  font-size: 0.92rem;
+  color: var(--muted-grey);
+  line-height: 1.6;
+  margin-bottom: 26px;
+}
+
+/* 4 Feature Highlights with soft-sage icon tiles */
+.feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.feature-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: var(--soft-sage);
+  border: 1px solid #D8E3DA;
+  color: var(--forest-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.feature-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  line-height: 1.3;
+}
+
+.feature-desc {
+  font-size: 0.8rem;
+  color: var(--muted-grey);
+  line-height: 1.4;
+}
+
+/* Realistic Workspace Scene (Pinned Sprint 4 Note + Laptop Dashboard) */
+.workspace-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  padding-bottom: 4px;
+}
+
+/* Pinned Sprint 4 board note above the laptop */
+.sprint-note {
+  width: 196px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: 0 8px 20px rgba(23, 28, 26, 0.08);
+  transform: rotate(1.5deg);
+}
+
+.sprint-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sprint-pin {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--forest-green);
+}
+
+.sprint-note-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--charcoal);
+}
+
+.sprint-note-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.note-box {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.note-box.checked {
+  background-color: var(--forest-green);
+  border-color: var(--forest-green);
+  color: #FFFFFF;
+}
+
+/* Realistic Laptop Frame displaying the AgileFlow Dashboard */
+.laptop-mockup {
+  width: 100%;
+  max-width: 440px;
+}
+
+.laptop-bezel {
+  background-color: #1F2421;
+  border-radius: 14px 14px 4px 4px;
+  padding: 9px 9px 11px;
+  box-shadow: 0 18px 38px rgba(23, 28, 26, 0.18);
+}
+
+.laptop-screen {
+  background-color: var(--warm-white);
+  border-radius: 7px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 98px 1fr;
+  min-height: 220px;
+}
+
+.app-sidebar {
+  background-color: var(--deep-green);
+  color: #E2ECE5;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.app-sidebar-brand {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.app-nav-item {
+  font-size: 0.66rem;
+  padding: 5px 7px;
+  border-radius: 5px;
+  color: #C7D7CC;
+}
+
+.app-nav-item.active {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.app-main {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app-greeting {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.app-subgreeting {
+  font-size: 0.64rem;
+  color: var(--muted-grey);
+}
+
+.app-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.app-kpi-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 8px;
+}
+
+.app-kpi-num {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.app-kpi-label {
+  font-size: 0.58rem;
+  color: var(--muted-grey);
+}
+
+.app-lower-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 8px;
+}
+
+.app-widget {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+}
+
+.app-widget-title {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+}
+
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.donut-label {
+  position: absolute;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--deep-green);
+}
+
+.overview-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.63rem;
+  color: var(--charcoal);
+}
+
+.overview-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ov-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ov-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.ov-dot.todo { background-color: #3B82F6; }
+.ov-dot.prog { background-color: #F59E0B; }
+.ov-dot.done { background-color: var(--forest-green); }
+
+.laptop-base {
+  height: 10px;
+  width: 108%;
+  margin-left: -4%;
+  background: #D5D9D6;
+  border-radius: 0 0 10px 10px;
+  border-top: 2px solid #9FA6A1;
+}
+
+/* Right Panel: Soft tinted surface holding the white registration card */
+.auth-panel {
+  background-color: var(--panel-right-bg);
+  border-left: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 28px;
+}
+
+.auth-card-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.auth-title {
+  font-size: 1.38rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  font-size: 0.85rem;
+  color: var(--muted-grey);
+}
+
+.auth-footer {
+  margin-top: 18px;
+  font-size: 0.85rem;
+  color: var(--muted-grey);
+  text-align: center;
+}
+
+.auth-footer a {
+  color: var(--forest-green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-footer a:hover {
+  color: var(--deep-green);
+}
+
+.form-success-banner {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--soft-sage);
+  border: 1px solid #C6D8CA;
+  color: var(--deep-green);
+  font-size: 0.84rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   7. Keyframes & Responsive Breakpoints
+   ========================================================================== */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet: stack workspace illustration or adjust column proportions cleanly */
+@media (max-width: 1120px) {
+  .auth-layout {
+    grid-template-columns: 1fr 420px;
+  }
+
+  .auth-brand {
+    padding: 32px 28px;
+  }
+
+  .auth-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .workspace-scene {
+    display: none;
+  }
+}
+
+/* Mobile: stack left brand header above the registration card */
+@media (max-width: 780px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-brand {
+    padding: 28px 20px 20px;
+  }
+
+  .auth-headline {
+    font-size: 1.75rem;
+  }
+
+  .auth-description {
+    margin-bottom: 0;
+  }
+
+  .feature-list {
+    display: none;
+  }
+
+  .auth-panel {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding: 24px 16px 36px;
+  }
+
+  .auth-card {
+    padding: 24px 20px;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

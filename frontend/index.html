@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgileFlow</title>
+  <!-- Load shared styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Simple navigation bar -->
+  <nav class="navbar">
+    <a href="#" class="navbar-brand">AgileFlow</a>
+  </nav>
+
+  <!-- Centered main content area -->
+  <main class="container">
+    <div class="card">
+      <p style="margin-bottom: 1rem;">AgileFlow setup works</p>
+      <button type="button" class="btn" id="test-btn">Test API</button>
+    </div>
+  </main>
+
+  <!-- Load shared API helper -->
+  <script src="js/api.js"></script>
+  <script>
+    // Quick check to confirm apiRequest is loaded and working
+    document.getElementById("test-btn").addEventListener("click", async () => {
+      try {
+        const result = await apiRequest("/health");
+        console.log("API test result:", result);
+        alert(result.message);
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+  </script>
+</body>
+</html>
