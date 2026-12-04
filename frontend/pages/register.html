@@ -302,7 +302,7 @@
 
           <!-- Role Selector -->
           <div class="form-group">
-            <label for="role">Role</label>
+            <label for="role">Select Your Role</label>
             <div class="input-icon-wrap">
               <span class="input-leading-icon" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -314,8 +314,8 @@
               </span>
               <select id="role" name="role">
                 <option value="">Select your role</option>
-                <option value="MANAGER">Project Manager</option>
-                <option value="MEMBER">Team Member</option>
+                <option value="manager">Project Manager</option>
+                <option value="member">Team Member</option>
               </select>
             </div>
             <small class="error-text" id="role-error"></small>
@@ -349,7 +349,8 @@
     </main>
   </div>
 
-  <!-- Client-side validation & password toggle logic -->
+  <!-- API helper, client-side validation & password toggle logic -->
+  <script src="../js/api.js"></script>
   <script src="../js/auth.js"></script>
 </body>
 </html>

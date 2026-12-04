@@ -1,6 +1,7 @@
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 
 // Generate JWT Token
 const generateToken = (userId) => {
@@ -35,16 +36,64 @@ const userResponse = (user) => ({
 });
 
 
+// Supported user roles for registration
+const VALID_ROLES = ["manager", "member"];
+
+// Generate a guaranteed-unique username when registration does not collect one
+const generateUniqueUsername = async (email) => {
+    const rawPrefix = email.split("@")[0].toLowerCase().replace(/[^a-z0-9_]/g, "");
+    const base = (rawPrefix || "user").slice(0, 20);
+
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+        const suffix = crypto.randomBytes(4).toString("hex");
+        const candidate = `${base}_${suffix}`;
+        const exists = await User.exists({ username: candidate });
+        if (!exists) {
+            return candidate;
+        }
+    }
+
+    return `user_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
+};
+
 // 1. CREATE USER / REGISTER
 exports.registerUser = async (req, res) => {
 
     try {
 
-        const { name, username, email, password } = req.body;
+        const { name, email, password, role } = req.body || {};
 
-        if (!name || !username || !email || !password) {
+        if (
+            typeof name !== "string" ||
+            typeof email !== "string" ||
+            typeof password !== "string" ||
+            typeof role !== "string"
+        ) {
             return res.status(400).json({
                 message: "All fields are required"
+            });
+        }
+
+        const trimmedName = name.trim();
+        const normalizedEmail = email.trim().toLowerCase();
+        const trimmedRole = role.trim();
+
+        if (!trimmedName || !normalizedEmail || !password.trim() || !trimmedRole) {
+            return res.status(400).json({
+                message: "All fields are required"
+            });
+        }
+
+        if (!VALID_ROLES.includes(trimmedRole)) {
+            return res.status(400).json({
+                message: "Invalid role. Must be manager or member"
+            });
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(normalizedEmail)) {
+            return res.status(400).json({
+                message: "Please provide a valid email address"
             });
         }
 
@@ -54,28 +103,27 @@ exports.registerUser = async (req, res) => {
             });
         }
 
-        const existingUser = await User.findOne({
-            $or: [
-                { email: email.toLowerCase().trim() },
-                { username: username.trim() }
-            ]
-        });
+        const existingUser = await User.findOne({ email: normalizedEmail });
 
         if (existingUser) {
             return res.status(409).json({
-                message: "Email or username already exists"
+                message: "Email already exists"
             });
         }
+
+        // Auto-generate a unique username for the User model
+        const generatedUsername = await generateUniqueUsername(normalizedEmail);
 
         // Hash Password
         const hashedPassword = await bcrypt.hash(password, 12);
 
         // Create User
         const user = await User.create({
-            name,
-            username,
-            email,
-            password: hashedPassword
+            name: trimmedName,
+            username: generatedUsername,
+            email: normalizedEmail,
+            password: hashedPassword,
+            role: trimmedRole
         });
 
         res.status(201).json({
@@ -85,12 +133,18 @@ exports.registerUser = async (req, res) => {
 
     } catch (error) {
 
-        const status = error.code === 11000 ? 409 : 500;
+        const status = error.code === 11000
+            ? 409
+            : error.name === "ValidationError"
+                ? 400
+                : 500;
 
         res.status(status).json({
             message: status === 409
-                ? "Email or username already exists"
-                : "Registration failed"
+                ? "Email already exists"
+                : status === 400
+                    ? "Invalid registration details"
+                    : "Registration failed"
         });
 
     }

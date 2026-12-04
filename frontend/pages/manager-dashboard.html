@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Manager Dashboard - WorkPilot</title>
+  <!-- Load Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Link shared global styles first, then dashboard styles -->
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+  <div class="dash-shell dash-shell-clean" id="dash-shell" hidden>
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Manager Navigation">
+      <div>
+        <a href="../index.html" class="dash-logo">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="25" height="25" rx="6" fill="#176B45" stroke="#E8EFE9" stroke-opacity="0.3"/>
+            <path d="M14 5.5L6.5 21H10.6L14 14L17.4 21H21.5L14 5.5Z" fill="#FAF9F6"/>
+            <path d="M11.6 18H16.4L15.2 15.5H12.8L11.6 18Z" fill="#A7F3D0"/>
+          </svg>
+          <span>WorkPilot</span>
+        </a>
+
+        <nav>
+          <ul class="dash-nav">
+            <li>
+              <a href="#overview-section" class="dash-nav-link is-active" data-nav="overview">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7"/>
+                  <rect x="14" y="3" width="7" height="7"/>
+                  <rect x="14" y="14" width="7" height="7"/>
+                  <rect x="3" y="14" width="7" height="7"/>
+                </svg>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="#projects-section" class="dash-nav-link" data-nav="projects">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                  <polyline points="2 17 12 22 22 17"/>
+                  <polyline points="2 12 12 17 22 12"/>
+                </svg>
+                <span>My Projects</span>
+              </a>
+            </li>
+            <li>
+              <a href="#tasks-section" class="dash-nav-link" data-nav="tasks">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 11 12 14 22 4"/>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+                <span>Task Management</span>
+              </a>
+            </li>
+            <li>
+              <a href="#team-section" class="dash-nav-link" data-nav="team">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>Team</span>
+              </a>
+            </li>
+            <li>
+              <button type="button" class="dash-nav-link" data-coming-soon="Sprints">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span>Sprints</span>
+                <span class="nav-soon-tag">Soon</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="dash-nav-link" data-coming-soon="AI Insights">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"/>
+                  <path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9L19 15z"/>
+                </svg>
+                <span>AI Insights</span>
+                <span class="nav-soon-tag">Soon</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="dash-nav-link" data-coming-soon="Settings">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                <span>Settings</span>
+                <span class="nav-soon-tag">Soon</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="dash-sidebar-bottom">
+        <button type="button" class="dash-nav-link dash-logout-link" id="logout-link">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="dash-main">
+      <!-- A. Welcome Header -->
+      <header class="dash-header">
+        <div class="dash-header-left">
+          <button
+            type="button"
+            class="sidebar-toggle"
+            id="sidebar-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="dash-sidebar"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+
+          <div>
+            <h1 class="dash-welcome-title" id="dash-welcome-title">Welcome!</h1>
+            <p class="dash-welcome-sub">
+              Manage your projects, tasks, and team progress
+            </p>
+          </div>
+        </div>
+
+        <div class="dash-header-right">
+          <div class="input-icon-wrap dash-search-wrap">
+            <span class="input-leading-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="manager-search"
+              placeholder="Search projects or tasks..."
+              aria-label="Search projects or tasks"
+            >
+          </div>
+
+          <button type="button" class="icon-btn" id="notification-btn" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notif-dot" aria-hidden="true"></span>
+          </button>
+
+          <div class="user-profile">
+            <span class="user-avatar" id="header-user-avatar" aria-hidden="true">PM</span>
+            <div class="user-meta">
+              <div class="user-name" id="header-user-name">Project Manager</div>
+              <div class="user-role" id="header-user-role">Project Manager</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <!-- B. Overview Statistics (5 KPI Cards) -->
+        <section id="overview-section" aria-label="Overview Statistics">
+          <div class="kpi-grid kpi-grid-5">
+            <article class="kpi-card">
+              <div>
+                <div class="kpi-label">Total Projects</div>
+                <div class="kpi-value" id="stat-total-projects">0</div>
+              </div>
+              <span class="kpi-icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                  <polyline points="2 17 12 22 22 17"/>
+                  <polyline points="2 12 12 17 22 12"/>
+                </svg>
+              </span>
+            </article>
+
+            <article class="kpi-card">
+              <div>
+                <div class="kpi-label">Total Tasks</div>
+                <div class="kpi-value" id="stat-total-tasks">0</div>
+              </div>
+              <span class="kpi-icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="8" y1="6" x2="21" y2="6"/>
+                  <line x1="8" y1="12" x2="21" y2="12"/>
+                  <line x1="8" y1="18" x2="21" y2="18"/>
+                  <line x1="3" y1="6" x2="3.01" y2="6"/>
+                  <line x1="3" y1="12" x2="3.01" y2="12"/>
+                  <line x1="3" y1="18" x2="3.01" y2="18"/>
+                </svg>
+              </span>
+            </article>
+
+            <article class="kpi-card">
+              <div>
+                <div class="kpi-label">Completed Tasks</div>
+                <div class="kpi-value" id="stat-completed-tasks">0</div>
+              </div>
+              <span class="kpi-icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </span>
+            </article>
+
+            <article class="kpi-card">
+              <div>
+                <div class="kpi-label">In Progress Tasks</div>
+                <div class="kpi-value" id="stat-in-progress-tasks">0</div>
+              </div>
+              <span class="kpi-icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </span>
+            </article>
+
+            <article class="kpi-card">
+              <div>
+                <div class="kpi-label">To Do Tasks</div>
+                <div class="kpi-value" id="stat-todo-tasks">0</div>
+              </div>
+              <span class="kpi-icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="9" y1="12" x2="15" y2="12"/>
+                </svg>
+              </span>
+            </article>
+          </div>
+        </section>
+
+        <!-- C. My Projects -->
+        <section id="projects-section" aria-label="My Projects">
+          <div class="projects-toolbar">
+            <div>
+              <h2 class="section-heading">My Projects</h2>
+              <p class="section-sub" id="projects-count-label">Loading projects...</p>
+            </div>
+
+            <div class="toolbar-controls">
+              <select id="manager-status-filter" class="status-filter" aria-label="Filter projects by status">
+                <option value="all">All Statuses</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Planning">Planning</option>
+                <option value="Completed">Completed</option>
+              </select>
+
+              <button type="button" class="btn" id="open-create-modal-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                <span>Create Project</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="projects-grid" id="manager-projects-grid"></div>
+
+          <div class="empty-state" id="manager-projects-empty" hidden>
+            <h3 id="manager-empty-title">No matching projects found</h3>
+            <p id="manager-empty-desc">Try clearing your search text or selecting another status filter.</p>
+            <button type="button" class="btn-outline" id="manager-reset-filters-btn">Reset filters</button>
+          </div>
+        </section>
+
+        <!-- D. Task Management -->
+        <section class="dash-panel" id="tasks-section" aria-label="Task Management">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Task Management</h2>
+              <p class="panel-sub">Tasks assigned across your projects</p>
+            </div>
+            <div class="panel-head-actions">
+              <span class="project-tag" id="manager-tasks-count">0 tasks</span>
+              <button type="button" class="btn" id="open-create-task-modal-btn">+ Create Task</button>
+            </div>
+          </div>
+          <ul class="task-list" id="manager-tasks-list"></ul>
+        </section>
+
+        <!-- E. Team Overview & F. Upcoming Deadlines -->
+        <section class="dash-split-grid" aria-label="Team Overview and Upcoming Deadlines">
+          <div class="dash-panel" id="team-section">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Team Overview</h2>
+                <p class="panel-sub">Assigned tasks and current workload (demo data)</p>
+              </div>
+            </div>
+            <div class="workload-list" id="manager-team-workload"></div>
+          </div>
+
+          <div class="dash-panel" id="deadlines-section">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Upcoming Deadlines</h2>
+                <p class="panel-sub">Key dates to keep on track (demo data)</p>
+              </div>
+            </div>
+            <ul class="deadline-list" id="manager-deadlines-list"></ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Project Modal -->
+  <div
+    class="modal-backdrop"
+    id="create-project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="create-modal-title"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="create-modal-title">Create New Project</h2>
+        <button type="button" class="icon-btn" id="close-modal-btn" aria-label="Close modal">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="create-project-form" novalidate>
+        <div class="form-group">
+          <label for="project-name">Project Name</label>
+          <input
+            type="text"
+            id="project-name"
+            name="name"
+            placeholder="e.g. Customer Portal Redesign"
+            aria-describedby="project-name-error"
+            required
+          >
+          <small class="error-text" id="project-name-error" role="alert"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="project-desc">Description (Optional)</label>
+          <textarea
+            id="project-desc"
+            name="description"
+            placeholder="Short summary of project goals and deliverables..."
+            aria-describedby="project-desc-error"
+          ></textarea>
+          <small class="error-text" id="project-desc-error" role="alert"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="project-deadline">Deadline</label>
+          <input
+            type="date"
+            id="project-deadline"
+            name="deadline"
+            aria-describedby="project-deadline-error"
+            required
+          >
+          <small class="error-text" id="project-deadline-error" role="alert"></small>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="cancel-modal-btn">Cancel</button>
+          <button type="submit" class="btn" id="save-project-btn">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Team Member Modal -->
+  <div
+    class="modal-backdrop"
+    id="invite-member-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="invite-modal-title"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="invite-modal-title">Add Team Member</h2>
+        <button type="button" class="icon-btn" id="close-invite-modal-btn" aria-label="Close modal">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="modal-project-name">
+        Project: <strong id="invite-project-name">-</strong>
+      </p>
+
+      <form id="invite-member-form" novalidate>
+        <div class="form-group">
+          <label for="invite-email">Team Member Email</label>
+          <input
+            type="email"
+            id="invite-email"
+            name="email"
+            placeholder="Enter registered member email"
+            aria-describedby="invite-email-error"
+            required
+          >
+          <small class="error-text" id="invite-email-error" role="alert"></small>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="cancel-invite-modal-btn">Cancel</button>
+          <button type="submit" class="btn" id="send-invite-btn">Generate Invitation Link</button>
+        </div>
+      </form>
+
+      <div class="invite-link-box" id="invite-link-box" hidden>
+        <p class="invite-link-hint">Share this link with your team member.</p>
+        <div class="invite-link-row">
+          <input
+            type="text"
+            id="invite-generated-link"
+            readonly
+            aria-label="Generated invitation link"
+          >
+          <button type="button" class="btn-outline btn-sm" id="copy-invite-link-btn">Copy Link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Task Modal -->
+  <div
+    class="modal-backdrop"
+    id="create-task-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="create-task-modal-title"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="create-task-modal-title">Create New Task</h2>
+        <button type="button" class="icon-btn" id="close-task-modal-btn" aria-label="Close modal">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="create-task-form" novalidate>
+        <div class="form-group">
+          <label for="task-title">Task Title</label>
+          <input
+            type="text"
+            id="task-title"
+            name="title"
+            placeholder="e.g. Build project invitation screen"
+            aria-describedby="task-title-error"
+            required
+          >
+          <small class="error-text" id="task-title-error" role="alert"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="task-desc">Description (Optional)</label>
+          <textarea
+            id="task-desc"
+            name="description"
+            placeholder="Add acceptance details or implementation notes..."
+            aria-describedby="task-desc-error"
+          ></textarea>
+          <small class="error-text" id="task-desc-error" role="alert"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="task-project">Project</label>
+          <select id="task-project" name="projectId" aria-describedby="task-project-error" required>
+            <option value="">Select project</option>
+          </select>
+          <small class="error-text" id="task-project-error" role="alert"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="task-assignee">Assign To</label>
+          <select id="task-assignee" name="assignedTo" aria-describedby="task-assignee-error task-member-hint" required>
+            <option value="">Select team member</option>
+          </select>
+          <small class="field-hint" id="task-member-hint" hidden>Add a team member before assigning tasks.</small>
+          <small class="error-text" id="task-assignee-error" role="alert"></small>
+        </div>
+
+        <div class="modal-row">
+          <div class="form-group">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority" name="priority" aria-describedby="task-priority-error">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+            <small class="error-text" id="task-priority-error" role="alert"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="task-deadline">Deadline</label>
+            <input
+              type="date"
+              id="task-deadline"
+              name="deadline"
+              aria-describedby="task-deadline-error"
+              required
+            >
+            <small class="error-text" id="task-deadline-error" role="alert"></small>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="cancel-task-modal-btn">Cancel</button>
+          <button type="submit" class="btn" id="save-task-btn">Create Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shared API helper, auth guard, and Manager dashboard presentation script -->
+  <script src="../js/api.js"></script>
+  <script src="../js/dashboard-common.js"></script>
+  <script src="../js/manager-dashboard.js"></script>
+</body>
+</html>

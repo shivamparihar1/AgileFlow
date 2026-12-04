@@ -1,52 +1,22 @@
-// Base URL for all backend API requests
-const BASE_URL = "http://localhost:5000/api";
+// Base URL for all backend API requests (matches frontend hostname for SameSite=Lax cookies)
+const API_HOST =
+  typeof window !== "undefined" &&
+  window.location &&
+  window.location.hostname === "127.0.0.1"
+    ? "127.0.0.1"
+    : "localhost";
+const BASE_URL = `http://${API_HOST}:5000/api`;
 
-// Toggle mock mode: true returns fake data, false calls the real backend
-const USE_MOCK = true;
+// Endpoints still awaiting backend integration remain mocked until their phase
+const MOCK_ENDPOINTS = new Set();
 
 /**
- * Simulates backend responses while USE_MOCK is true.
- * Note: This mock code will be removed when the real backend is connected.
+ * Simulates backend responses for endpoints listed in MOCK_ENDPOINTS.
  */
 async function getMockResponse(path, method, body) {
   // Small delay so button loading spinners are visible during testing
   await new Promise((resolve) => setTimeout(resolve, 300));
 
-  // Mock registration endpoint
-  if (path === "/auth/register" && method === "POST") {
-    const users = JSON.parse(localStorage.getItem("mockUsers") || "[]");
-    const emailLower = (body?.email || "").trim().toLowerCase();
-
-    // Check if an account with this email already exists
-    const exists = users.some((user) => user.email.toLowerCase() === emailLower);
-    if (exists) {
-      throw new Error("Email already registered");
-    }
-
-    // Save the new mock user with a generated id
-    const newUser = {
-      id: Date.now(),
-      name: body.name,
-      email: body.email,
-      password: body.password,
-      role: body.role,
-    };
-    users.push(newUser);
-    localStorage.setItem("mockUsers", JSON.stringify(users));
-
-    return { message: "Registered successfully" };
-  }
-
-  // Mock login endpoint (does not fake a real authenticated session)
-  if (path === "/auth/login" && method === "POST") {
-    return {
-      mock: true,
-      authenticated: false,
-      message: "Backend authentication is not connected yet. Sign-in details validated.",
-    };
-  }
-
-  // Keep /health (and any other mock endpoint) working
   return {
     mock: true,
     path,
@@ -57,26 +27,20 @@ async function getMockResponse(path, method, body) {
 }
 
 /**
- * Sends a JSON request to the WorkPilot backend (or returns mock data if USE_MOCK is true).
- * Reads the auth token from localStorage and throws an Error with the server message on failure.
+ * Sends a JSON request to the WorkPilot backend (or returns mock data for pending endpoints).
+ * Uses HTTP-only cookie credentials and throws an Error with status and server message on failure.
  */
 async function apiRequest(path, method = "GET", body = null) {
-  // Return fake data immediately when mock mode is enabled
-  if (USE_MOCK) {
+  if (MOCK_ENDPOINTS.has(path)) {
     return getMockResponse(path, method, body);
   }
 
   const headers = {};
-  const token = localStorage.getItem("token");
-
-  // Attach the JWT token if one is saved in localStorage
-  if (token) {
-    headers["Authorization"] = `Bearer ${token}`;
-  }
 
   const options = {
     method,
     headers,
+    credentials: "include",
   };
 
   // Send request body as JSON when provided
@@ -92,7 +56,11 @@ async function apiRequest(path, method = "GET", body = null) {
 
   // Throw the server's error message if the HTTP status is not 2xx
   if (!response.ok) {
-    throw new Error(data.message || `Request failed with status ${response.status}`);
+    const error = new Error(
+      data.message || `Request failed with status ${response.status}`
+    );
+    error.status = response.status;
+    throw error;
   }
 
   return data;

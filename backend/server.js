@@ -12,8 +12,13 @@ const app = express();
 // Middleware
 app.use(express.json());
 
+const allowedOrigins = (process.env.CLIENT_URL || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
 app.use(cors({
-    origin: process.env.CLIENT_URL,
+    origin: allowedOrigins.length === 1 ? allowedOrigins[0] : allowedOrigins,
     credentials: true
 }));
 
@@ -24,6 +29,9 @@ connectDB();
 
 // Routes
 app.use("/api/users", require("./routes/userRoutes"));
+app.use("/api/projects", require("./routes/projectRoutes"));
+app.use("/api/invitations", require("./routes/invitationRoutes"));
+app.use("/api/tasks", require("./routes/taskRoutes"));
 
 // Home Route
 app.get("/", (req, res) => {

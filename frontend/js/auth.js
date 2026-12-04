@@ -102,28 +102,33 @@ if (roleSelect) {
   roleSelect.addEventListener("change", () => setFieldError(roleSelect, "role-error", ""));
 }
 
-// Handle registration form submission (client-side validation only)
+// Handle registration form submission and backend API integration
 const registerForm = document.getElementById("register-form");
+let isRegisterSubmitting = false;
 
 if (registerForm) {
   registerForm.addEventListener("submit", handleRegisterSubmit);
 }
 
 /**
- * Validates all registration inputs on the client without calling backend APIs yet.
+ * Validates registration inputs and submits them to POST /api/users/register.
  */
-function handleRegisterSubmit(event) {
+async function handleRegisterSubmit(event) {
   event.preventDefault();
 
   const submitBtn = document.getElementById("register-btn");
+  if (isRegisterSubmitting || (submitBtn && submitBtn.disabled)) {
+    return;
+  }
+
   const successBanner = document.getElementById("form-success");
   const successText = document.getElementById("form-success-text");
 
-  const name = nameInput.value.trim();
-  const email = emailInput.value.trim();
-  const password = passwordInput.value;
-  const confirmPassword = confirmPasswordInput.value;
-  const role = roleSelect.value;
+  const name = nameInput ? nameInput.value.trim() : "";
+  const email = emailInput ? emailInput.value.trim() : "";
+  const password = passwordInput ? passwordInput.value : "";
+  const confirmPassword = confirmPasswordInput ? confirmPasswordInput.value : "";
+  const role = roleSelect ? roleSelect.value : "";
 
   // Reset previous validation states
   if (successBanner) {
@@ -171,7 +176,7 @@ function handleRegisterSubmit(event) {
   }
 
   // Validate role selection
-  if (!role) {
+  if (role !== "manager" && role !== "member") {
     setFieldError(roleSelect, "role-error", "Please select a role.");
     isValid = false;
   }
@@ -181,21 +186,52 @@ function handleRegisterSubmit(event) {
     return;
   }
 
-  // Brief micro-interaction feedback before showing client-side confirmation
-  submitBtn.classList.add("loading");
-  submitBtn.disabled = true;
+  isRegisterSubmitting = true;
+  if (submitBtn) {
+    submitBtn.classList.add("loading");
+    submitBtn.disabled = true;
+  }
 
-  setTimeout(() => {
-    submitBtn.classList.remove("loading");
-    submitBtn.disabled = false;
+  try {
+    const result = await apiRequest("/users/register", "POST", {
+      name,
+      email,
+      password,
+      role,
+    });
+
+    registerForm.reset();
+
+    const successMessage =
+      (result && result.message) || "User registered successfully";
 
     if (successBanner && successText) {
-      successText.textContent = `Welcome, ${name}! Your ${role} account details are validated.`;
+      successText.textContent = successMessage;
       successBanner.hidden = false;
     }
 
-    showToast("Account details validated successfully.", "success");
-  }, 350);
+    showToast(successMessage, "success");
+  } catch (error) {
+    let message;
+    if (error instanceof TypeError) {
+      message =
+        "Unable to connect to the server. Please verify the backend is running.";
+    } else if (error.status === 409) {
+      message = error.message || "Email already exists.";
+    } else if (error.status === 400) {
+      message = error.message || "Please check your registration details.";
+    } else {
+      message = error.message || "Registration failed. Please try again.";
+    }
+
+    showToast(message, "error");
+  } finally {
+    isRegisterSubmitting = false;
+    if (submitBtn) {
+      submitBtn.classList.remove("loading");
+      submitBtn.disabled = false;
+    }
+  }
 }
 
 // ==========================================================================
@@ -204,8 +240,8 @@ function handleRegisterSubmit(event) {
 const loginForm = document.getElementById("login-form");
 const loginEmailInput = document.getElementById("login-email");
 const loginPasswordInput = document.getElementById("login-password");
-const rememberMeCheckbox = document.getElementById("remember-me");
 const forgotPasswordLink = document.getElementById("forgot-password-link");
+let isLoginSubmitting = false;
 
 if (loginEmailInput) {
   loginEmailInput.addEventListener("input", () =>
@@ -232,18 +268,33 @@ if (loginForm) {
 }
 
 /**
- * Validates login inputs separately from registration and delegates to apiRequest.
+ * Returns a validated relative redirect target for member invitations, or null.
+ */
+function getSafeMemberRedirect() {
+  const params = new URLSearchParams(window.location.search);
+  const target = params.get("redirect");
+  if (!target) return null;
+  if (/^invitation\.html\?[a-zA-Z0-9_=&%.-]+$/.test(target)) {
+    return target;
+  }
+  return null;
+}
+
+/**
+ * Validates login inputs and authenticates against POST /api/users/login.
  */
 async function handleLoginSubmit(event) {
   event.preventDefault();
 
   const submitBtn = document.getElementById("login-btn");
+  if (isLoginSubmitting || (submitBtn && submitBtn.disabled)) {
+    return;
+  }
+
   const statusBanner = document.getElementById("login-status");
-  const statusText = document.getElementById("login-status-text");
 
   const email = loginEmailInput ? loginEmailInput.value.trim() : "";
   const password = loginPasswordInput ? loginPasswordInput.value : "";
-  const rememberMe = rememberMeCheckbox ? rememberMeCheckbox.checked : false;
 
   if (statusBanner) {
     statusBanner.hidden = true;
@@ -272,35 +323,59 @@ async function handleLoginSubmit(event) {
     return;
   }
 
-  submitBtn.classList.add("loading");
-  submitBtn.disabled = true;
+  isLoginSubmitting = true;
+  if (submitBtn) {
+    submitBtn.classList.add("loading");
+    submitBtn.disabled = true;
+  }
 
   try {
-    const result = await apiRequest("/auth/login", "POST", {
+    const result = await apiRequest("/users/login", "POST", {
       email,
       password,
-      rememberMe,
     });
 
-    // When backend auth is not connected yet, do not fake a logged-in session
-    if (result && result.mock && result.authenticated === false) {
-      if (statusBanner && statusText) {
-        statusText.textContent = result.message;
-        statusBanner.hidden = false;
-      }
-      showToast("Form validated. Backend authentication is not ready yet.", "success");
+    // Verify authenticated role from the backend profile endpoint (HTTP-only cookie)
+    const profileResult = await apiRequest("/users/profile", "GET");
+    const userRole =
+      profileResult && profileResult.user && profileResult.user.role;
+
+    if (userRole === "manager") {
+      showToast(
+        (result && result.message) || "Login successful",
+        "success"
+      );
+      window.location.href = "manager-dashboard.html";
       return;
     }
 
-    // Real backend path (used when USE_MOCK is switched to false)
-    if (result && result.token) {
-      localStorage.setItem("token", result.token);
+    if (userRole === "member") {
+      showToast(
+        (result && result.message) || "Login successful",
+        "success"
+      );
+      window.location.href = getSafeMemberRedirect() || "member-dashboard.html";
+      return;
     }
-    showToast("Signed in successfully.", "success");
+
+    showToast("Unable to verify user role. Please try again.", "error");
   } catch (error) {
-    showToast(error.message || "Unable to sign in right now.", "error");
+    let message;
+    if (error instanceof TypeError) {
+      message =
+        "Unable to connect to the server. Please verify the backend is running.";
+    } else if (error.status === 401 || error.status === 400) {
+      message = error.message || "Invalid email or password.";
+    } else {
+      message = error.message || "Unable to sign in right now.";
+    }
+
+    showToast(message, "error");
   } finally {
-    submitBtn.classList.remove("loading");
-    submitBtn.disabled = false;
+    isLoginSubmitting = false;
+    if (submitBtn) {
+      submitBtn.classList.remove("loading");
+      submitBtn.disabled = false;
+    }
   }
 }

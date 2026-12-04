@@ -705,3 +705,558 @@
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   7. Role-Based Dashboards Extensions (Clean, Minimal Manager & Member Views)
+   ========================================================================== */
+.dash-shell-clean {
+  grid-template-columns: 230px 1fr;
+}
+
+.dash-shell-clean .dash-content {
+  padding: 24px 28px 32px;
+  gap: 24px;
+}
+
+.dash-shell-clean .kpi-card,
+.dash-shell-clean .project-card {
+  box-shadow: none;
+}
+
+.dash-shell-clean .kpi-card {
+  padding: 18px 20px;
+}
+
+.dash-shell-clean .project-card {
+  padding: 18px 20px;
+  gap: 12px;
+}
+
+.kpi-card-overdue .kpi-icon-box {
+  background-color: var(--danger-bg);
+  border-color: #FECACA;
+  color: var(--danger);
+}
+
+.dash-demo-tag {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--forest-green);
+}
+
+.nav-soon-tag {
+  margin-left: auto;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: rgba(207, 224, 212, 0.7);
+}
+
+.dash-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.dash-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.panel-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.panel-sub {
+  font-size: 0.8rem;
+  color: var(--muted-grey);
+  margin-top: 2px;
+}
+
+.project-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.project-card-head .project-title {
+  margin-bottom: 0;
+  font-size: 0.98rem;
+}
+
+.status-todo {
+  background-color: #EEF2FF;
+  color: #3730A3;
+}
+
+.status-overdue {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* Flat divider-separated task rows */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.15s ease;
+}
+
+.task-row:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.task-row-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.task-row-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 3px;
+}
+
+.task-row-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--muted-grey);
+}
+
+.task-row-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+/* Flat divider-separated Team Overview rows */
+.workload-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.workload-item {
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--border);
+}
+
+.workload-item:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.workload-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.workload-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.workload-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.workload-role {
+  font-size: 0.74rem;
+  color: var(--muted-grey);
+}
+
+.workload-stats {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--deep-green);
+}
+
+/* Flat divider-separated Upcoming Deadlines */
+.deadline-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.deadline-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--border);
+}
+
+.deadline-item:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.deadline-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 2px;
+}
+
+.deadline-sub {
+  font-size: 0.76rem;
+  color: var(--muted-grey);
+}
+
+.deadline-date {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: var(--soft-sage);
+  color: var(--deep-green);
+  white-space: nowrap;
+}
+
+.deadline-date.is-overdue {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+
+.deadline-date.is-soon {
+  background-color: var(--warning-bg);
+  color: #92400E;
+}
+
+/* Kanban Board (To Do, In Progress, Completed) */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.kanban-col {
+  background-color: var(--panel-right-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+}
+
+.kanban-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.kanban-col-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.kanban-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.kanban-dot.todo { background-color: #4F46E5; }
+.kanban-dot.progress { background-color: var(--warning); }
+.kanban-dot.completed { background-color: var(--forest-green); }
+
+.kanban-count {
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kanban-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kanban-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s ease;
+}
+
+.kanban-card:hover {
+  border-color: var(--border-strong);
+}
+
+.kanban-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kanban-card-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  line-height: 1.35;
+}
+
+.kanban-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.kanban-due {
+  font-size: 0.74rem;
+  color: var(--muted-grey);
+}
+
+.kanban-due.is-overdue {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.kanban-status-select {
+  width: auto !important;
+  padding: 4px 24px 4px 8px !important;
+  font-size: 0.74rem !important;
+  font-weight: 600;
+  border-radius: var(--radius-sm) !important;
+  background-position: right 6px center !important;
+}
+
+.kanban-empty {
+  font-size: 0.8rem;
+  color: var(--muted-grey);
+  text-align: center;
+  padding: 16px 8px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+/* Compact Project Card Team Invitations & Button */
+.dash-shell-clean .project-card-footer {
+  flex-wrap: wrap;
+}
+
+.btn-sm {
+  padding: 6px 11px;
+  font-size: 0.78rem;
+}
+
+.project-invitations {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.project-invitations-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted-grey);
+}
+
+.invite-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.invite-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+
+.invite-email {
+  color: var(--charcoal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.status-rejected {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+
+.modal-project-name {
+  font-size: 0.86rem;
+  color: var(--muted-grey);
+  margin-bottom: 14px;
+}
+
+.modal-project-name strong {
+  color: var(--charcoal);
+}
+
+.invite-link-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--warm-white);
+}
+
+.invite-link-hint {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--deep-green);
+  margin-bottom: 8px;
+}
+
+.invite-link-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.invite-link-row input {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8rem;
+  padding: 8px 10px;
+}
+
+.invite-link-row button {
+  flex-shrink: 0;
+}
+
+.kpi-grid-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.panel-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.task-row-desc {
+  margin-top: 4px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.field-hint {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.task-status-select {
+  min-width: 130px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--charcoal);
+}
+
+@media (max-width: 1200px) {
+  .kpi-grid-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .dash-split-grid,
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .dash-shell-clean {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-grid-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .task-row,
+  .deadline-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .kpi-grid-5 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task-row,
+  .kanban-card {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Invitation - WorkPilot</title>
+  <!-- Load Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+  <main style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background-color:var(--warm-white);">
+    <div class="card" style="width:100%;max-width:460px;box-shadow:none;padding:28px;">
+      <a href="../index.html" class="brand-mark" style="margin-bottom:18px;">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 3L3 24H9.2L14 14.5L18.8 24H25L14 3Z" fill="#176B45"/>
+          <path d="M10.5 19.5H17.5L15.8 16H12.2L10.5 19.5Z" fill="#104B35"/>
+        </svg>
+        <span>WorkPilot</span>
+      </a>
+
+      <!-- Loading State -->
+      <div id="invite-loading">
+        <h1 class="auth-title" style="margin-bottom:8px;">Project Invitation</h1>
+        <p class="auth-subtitle">Loading invitation details...</p>
+      </div>
+
+      <!-- Error / Invalid / Wrong Account State -->
+      <div id="invite-error" hidden>
+        <h1 class="auth-title" style="margin-bottom:8px;">Unable to Open Invitation</h1>
+        <p id="invite-error-text" class="auth-subtitle" style="color:var(--danger);margin-bottom:18px;"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn" id="invite-switch-btn" hidden>Switch Account</button>
+          <a href="login.html" class="btn-outline" id="invite-home-link">Go to Login</a>
+        </div>
+      </div>
+
+      <!-- Invitation Preview & Actions -->
+      <div id="invite-details" hidden>
+        <h1 class="auth-title" style="margin-bottom:8px;" id="invite-project-name">Project Name</h1>
+        <p class="auth-subtitle" id="invite-message" style="color:var(--charcoal);margin-bottom:16px;"></p>
+
+        <div style="padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-md);background-color:var(--warm-white);margin-bottom:18px;font-size:0.84rem;color:var(--muted-grey);display:flex;flex-direction:column;gap:4px;">
+          <div>Project Manager: <strong id="invite-manager-name" style="color:var(--charcoal);">-</strong></div>
+          <div>Invited Account: <strong id="invite-email-text" style="color:var(--charcoal);">-</strong></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn" id="accept-invite-btn" style="flex:1;">Accept Invitation</button>
+          <button type="button" class="btn-outline" id="reject-invite-btn" style="flex:1;">Reject Invitation</button>
+        </div>
+      </div>
+
+      <!-- Confirmation State -->
+      <div id="invite-result" hidden>
+        <h1 class="auth-title" id="invite-result-title" style="margin-bottom:10px;">Invitation Updated</h1>
+        <div class="form-success-banner" id="invite-result-banner" style="margin-top:0;margin-bottom:18px;">
+          <span id="invite-result-text"></span>
+        </div>
+        <a href="member-dashboard.html" class="btn btn-full">Go to Team Member Dashboard</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/invitation.js"></script>
+</body>
+</html>
