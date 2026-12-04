@@ -57,7 +57,7 @@ async function getMockResponse(path, method, body) {
 }
 
 /**
- * Sends a JSON request to the AgileFlow backend (or returns mock data if USE_MOCK is true).
+ * Sends a JSON request to the WorkPilot backend (or returns mock data if USE_MOCK is true).
  * Reads the auth token from localStorage and throws an Error with the server message on failure.
  */
 async function apiRequest(path, method = "GET", body = null) {

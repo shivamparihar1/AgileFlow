@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AgileFlow Global Styles (Shared by ALL pages)
+   WorkPilot Global Styles (Shared by ALL pages)
    Contains: Google Font, colour variables, reset, typography, navbar,
    cards, badges, toasts, forms, buttons, and shared laptop dashboard preview.
    ========================================================================== */
@@ -7,7 +7,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
 /* ==========================================================================
-   1. CSS Variables (AgileFlow Color Palette & Tokens)
+   1. CSS Variables (WorkPilot Color Palette & Tokens)
    ========================================================================== */
 :root {
   /* Core palette */
